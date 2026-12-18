@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import '../config.dart';
 import '../models/models.dart';
 
-/// Erro devolvido pela API (ou falha de conexão), com mensagens por campo.
+
 class ApiException implements Exception {
   final String mensagem;
   final Map<String, String> campos;
@@ -16,7 +16,6 @@ class ApiException implements Exception {
   String toString() => mensagem;
 }
 
-/// Única classe que conversa com o backend Flask.
 class ApiService {
   static const _cabecalhos = {'Content-Type': 'application/json; charset=utf-8'};
 
@@ -53,7 +52,6 @@ class ApiService {
     return corpo;
   }
 
-  // ---- Trilhas (cadastro auxiliar) ----
   static Future<List<Trilha>> listarTrilhas() async {
     final dados = await _enviar(() => http.get(_uri('/trilhas'))) as List;
     return dados.map((e) => Trilha.fromJson(e as Map<String, dynamic>)).toList();
@@ -65,7 +63,6 @@ class ApiService {
     return Trilha.fromJson(r as Map<String, dynamic>);
   }
 
-  // ---- Documentos (CRUD) ----
   static Future<List<Documento>> listarDocumentos({
     String busca = '',
     int? trilhaId,
@@ -106,7 +103,7 @@ class ApiService {
     await _enviar(() => http.delete(_uri('/documentos/$id')));
   }
 
-  // ---- Resumo ----
+
   static Future<Resumo> obterResumo() async {
     final r = await _enviar(() => http.get(_uri('/resumo')));
     return Resumo.fromJson(r as Map<String, dynamic>);
