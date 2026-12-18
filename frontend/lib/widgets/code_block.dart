@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../theme.dart';
 
-/// Bloco de código em fonte monoespaçada, com botão de cópia rápida.
+
 class CodeBlock extends StatelessWidget {
   final String codigo;
 
