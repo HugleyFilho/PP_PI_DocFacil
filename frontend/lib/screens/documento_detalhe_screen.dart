@@ -6,7 +6,7 @@ import '../theme.dart';
 import '../widgets/code_block.dart';
 import 'documento_form_screen.dart';
 
-/// Leitura do documento: texto adaptado, código, links, favorito, editar e excluir.
+
 class DocumentoDetalheScreen extends StatefulWidget {
   final int id;
 
