@@ -9,7 +9,7 @@ bp = Blueprint("resumo", __name__, url_prefix="/api/resumo")
 
 @bp.get("")
 def resumo():
-    """Quantidade de documentos por trilha (inclui trilhas vazias)."""
+
     linhas = (
         db.session.query(Trilha.id, Trilha.nome, Trilha.nivel, func.count(Documento.id))
         .outerjoin(Documento, Documento.trilha_id == Trilha.id)
