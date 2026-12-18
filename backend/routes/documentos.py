@@ -11,7 +11,7 @@ bp = Blueprint("documentos", __name__, url_prefix="/api/documentos")
 
 
 def _aplicar_regras(limpos, ignorar_id=None):
-    """Regras de negocio de documento. Retorna resposta de erro ou None."""
+
     if not regras.trilha_existe(limpos["trilha_id"]):
         return erro_validacao(
             "A trilha escolhida não existe.",
@@ -25,7 +25,6 @@ def _aplicar_regras(limpos, ignorar_id=None):
 
 @bp.get("")
 def listar():
-    """Lista com busca (q), filtro por trilha (trilha_id) e favoritos."""
     consulta = Documento.query.join(Trilha)
 
     q = validators.limpar_texto(request.args.get("q"))
