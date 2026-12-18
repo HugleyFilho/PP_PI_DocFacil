@@ -19,7 +19,7 @@ def nome_de_trilha_em_uso(nome):
 
 
 def titulo_duplicado_na_trilha(trilha_id, titulo, ignorar_id=None):
-    """RN2: nao pode haver dois documentos com o mesmo titulo na mesma trilha."""
+
     consulta = db.session.query(Documento.id).filter(
         Documento.trilha_id == trilha_id,
         func.lower(Documento.titulo) == titulo.lower(),
