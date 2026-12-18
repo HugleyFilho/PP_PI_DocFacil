@@ -1,4 +1,4 @@
-/// Modelos usados pelo app (espelham o JSON da API).
+
 
 String rotuloNivel(String nivel) {
   switch (nivel) {
