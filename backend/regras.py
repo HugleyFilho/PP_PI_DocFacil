@@ -1,4 +1,4 @@
-"""Regras de negocio que dependem do banco de dados."""
+
 from sqlalchemy import func
 
 from extensions import db
