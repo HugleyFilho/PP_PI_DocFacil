@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Design minimalista: fundo claro, uma única cor de destaque e bordas finas.
+
 const corFundo = Color(0xFFF4F6F5);
 const corTinta = Color(0xFF17252E);
 const corDestaque = Color(0xFF0E6B66);
