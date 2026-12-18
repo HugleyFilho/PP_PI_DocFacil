@@ -10,7 +10,6 @@ def trilha_existe(trilha_id):
 
 
 def nome_de_trilha_em_uso(nome):
-    """RN1: nome de trilha unico (sem diferenciar maiusculas/minusculas)."""
     return (
         db.session.query(Trilha.id)
         .filter(func.lower(Trilha.nome) == nome.lower())
